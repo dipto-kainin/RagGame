@@ -1,0 +1,300 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{background:#07050f;border-radius:10px;padding:10px;font-family:'Courier New',monospace;font-size:11px;line-height:1.4;color:#9a8aaa}
+
+/* HERO BAR */
+.hero-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:5px}
+.hero-bar.enemy{background:#120a0a;border:1px solid #4a1a1a;box-shadow:inset 0 0 18px #2a000022}
+.hero-bar.player{background:#0a080f;border:1px solid #2a1a4a;box-shadow:inset 0 0 18px #1a002a22}
+.hero-name{font-size:11px;font-weight:bold;letter-spacing:.5px}
+.hero-name.enemy{color:#d46a6a}
+.hero-name.player{color:#a07adf}
+.hero-class{font-size:9px;margin-top:1px}
+.hero-class.enemy{color:#6a3a3a}
+.hero-class.player{color:#5a3a8a}
+.hp-row{display:flex;align-items:center;gap:5px}
+.hp-track{display:flex;gap:2px}
+.hp-pip{width:7px;height:7px;border-radius:1px}
+.hp-pip.on.enemy{background:#c84040}
+.hp-pip.on.player{background:#7a4acf}
+.hp-pip.off{background:#1a1020;border:1px solid #2a1a2a}
+.hp-num{font-size:10px;font-weight:bold;min-width:28px;text-align:right}
+.hp-num.enemy{color:#d46a6a}
+.hp-num.player{color:#a07adf}
+.mana-row{display:flex;gap:2px;align-items:center}
+.mpip{width:9px;height:9px;border-radius:50%;border:1px solid #3a2a5a}
+.mpip.on{background:#5a3aaf;box-shadow:0 0 4px #5a3aaf88}
+.mpip.off{background:#100a1a}
+.deck-count{font-size:9px;color:#3a2a5a;border:1px solid #2a1a3a;border-radius:3px;padding:1px 5px}
+
+/* ZONE LABEL */
+.zone-label{text-align:center;font-size:8px;color:#2a1a3a;letter-spacing:1.2px;text-transform:uppercase;padding:3px 0}
+
+/* BOARD */
+.board-row{display:flex;gap:5px;justify-content:center;padding:2px 0}
+
+/* CARD — compact */
+.card{width:82px;border-radius:5px;position:relative;cursor:pointer;transition:transform .12s,box-shadow .12s;flex-shrink:0}
+.card-inner{border-radius:5px;overflow:hidden;border:1px solid}
+
+/* unit */
+.card.unit .card-inner{border-color:#2a3a5a;background:#090b14}
+.card.unit:hover .card-inner,.card.unit.selected .card-inner{border-color:#5a8acf;box-shadow:0 0 8px #3a6aaf55}
+/* support */
+.card.support .card-inner{border-color:#1a3a1a;background:#080f08}
+.card.support:hover .card-inner,.card.support.selected .card-inner{border-color:#3aaf3a;box-shadow:0 0 8px #2a8a2a55}
+/* spell */
+.card.spell .card-inner{border-color:#3a1a5a;background:#0d080f}
+.card.spell:hover .card-inner,.card.spell.selected .card-inner{border-color:#af5acf;box-shadow:0 0 8px #8a3aaf55}
+/* enemy variants */
+.card.unit.foe .card-inner{border-color:#3a1a1a;background:#110808}
+.card.unit.foe:hover .card-inner{border-color:#cf5a5a;box-shadow:0 0 8px #af2a2a55}
+.card.support.foe .card-inner{border-color:#2a1a0a;background:#110c08}
+.card.support.foe:hover .card-inner{border-color:#af7a2a;box-shadow:0 0 8px #8a5a0a55}
+
+/* states */
+.card.selected{transform:translateY(-9px)}
+.card.hand:hover{transform:translateY(-7px)}
+.card.board:hover{transform:translateY(-4px)}
+.card.foe.board:hover{transform:translateY(4px)}
+.card.exhausted .card-inner{opacity:.45;filter:grayscale(.5)}
+.card.wounded .card-inner{box-shadow:0 0 10px #cf202044!important;border-color:#8a2020!important}
+.card.buffed .card-inner{box-shadow:0 0 8px #3aaf3a66!important}
+
+/* CARD SECTIONS */
+.c-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 3px;border-bottom:1px solid #1a1225}
+.c-cost{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;flex-shrink:0}
+.c-cost.unit{background:#0d1525;border:1px solid #3a5a8a;color:#7aaacf}
+.c-cost.support{background:#0d150d;border:1px solid #2a6a2a;color:#5acf5a}
+.c-cost.spell{background:#150d1f;border:1px solid #5a2a8a;color:#af7acf}
+.c-cost.foe{background:#150808;border:1px solid #6a2020;color:#cf6a6a}
+.c-type-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.c-type-dot.unit{background:#3a6aaf}
+.c-type-dot.support{background:#2a8a2a}
+.c-type-dot.spell{background:#7a3aaf}
+.c-type-dot.foe-unit{background:#af3a3a}
+.c-type-dot.foe-support{background:#af7a2a}
+
+.c-name{padding:3px 6px 2px;font-size:10px;font-weight:bold;color:#d0c0e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-name.foe{color:#e0b0b0}
+
+.c-stats{display:flex;justify-content:space-between;align-items:center;padding:3px 6px 4px}
+.s-atk{font-size:10px;font-weight:bold;color:#cf6a4a}
+.s-hp{font-size:10px;font-weight:bold;color:#4acf6a}
+.s-eff{font-size:9px;color:#7a5aaf;font-style:italic}
+.s-consumable{font-size:8px;color:#6a3a8a;letter-spacing:.3px}
+
+/* FACE-DOWN */
+.facedown{background:repeating-linear-gradient(45deg,#0f0a18,#0f0a18 3px,#150d20 3px,#150d20 6px);border-radius:5px;border:1px solid #2a1a3a;display:flex;align-items:center;justify-content:center;color:#2a1a3a;font-size:18px}
+
+/* EMPTY SLOT */
+.empty-slot{width:82px;border-radius:5px;border:1px dashed #1e1230;background:#07050f;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.empty-slot span{font-size:8px;color:#1e1230;text-align:center;line-height:1.4}
+
+/* LOG */
+.log{background:#06040d;border:1px solid #1a1028;border-radius:4px;padding:5px 8px;height:80px;overflow-y:auto;margin:4px 0}
+.ll{font-size:9px;line-height:1.7;border-bottom:1px solid #110d1a;padding:0}
+.ll:last-child{border:none}
+.ll.e{color:#cf6a6a}.ll.p{color:#8a6acf}.ll.sp{color:#af5acf}.ll.sys{color:#4a3a6a}
+
+/* DIVIDERS */
+.sep{height:1px;background:linear-gradient(90deg,transparent,#2a1a3a,transparent);margin:3px 0}
+
+/* CMD */
+.cmd{display:flex;align-items:center;gap:6px;background:#06040d;border:1px solid #2a1a3a;border-radius:4px;padding:4px 8px;margin-top:4px}
+.cmd-p{color:#5a3aaf;font-size:11px;font-weight:bold}
+.cmd-i{background:transparent;border:none;outline:none;color:#b0a0c0;font-family:'Courier New',monospace;font-size:10px;flex:1}
+.cmd-h{font-size:8px;color:#2a1a3a}
+.shortcuts{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
+.sc{font-size:8px;color:#3a2a5a;border:1px solid #1e1230;border-radius:2px;padding:1px 4px}
+.sc b{color:#5a3a8a}
+</style>
+
+<div class="wrap">
+
+  <!-- ENEMY HERO -->
+  <div class="hero-bar enemy">
+    <div>
+      <div class="hero-name enemy">☠ Lord Voss</div>
+      <div class="hero-class enemy">Warlord · Aggressor</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="hp-row">
+        <div class="hp-track">
+          <div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div>
+          <div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div>
+          <div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div><div class="hp-pip on enemy"></div>
+          <div class="hp-pip off"></div><div class="hp-pip off"></div><div class="hp-pip off"></div>
+          <div class="hp-pip off"></div><div class="hp-pip off"></div><div class="hp-pip off"></div>
+        </div>
+        <div class="hp-num enemy">18/25</div>
+      </div>
+      <div class="mana-row">
+        <div class="mpip on"></div><div class="mpip on"></div><div class="mpip on"></div><div class="mpip on"></div><div class="mpip off"></div>
+      </div>
+      <div class="deck-count">deck 9</div>
+    </div>
+  </div>
+
+  <!-- ENEMY HAND -->
+  <div class="zone-label" style="margin-top:4px">— enemy hand —</div>
+  <div class="board-row">
+    <div class="facedown card" style="width:82px;height:78px">⸸</div>
+    <div class="facedown card" style="width:82px;height:78px">⸸</div>
+    <div class="facedown card" style="width:82px;height:78px">⸸</div>
+    <div class="facedown card" style="width:82px;height:78px">⸸</div>
+  </div>
+
+  <!-- ENEMY BOARD -->
+  <div class="zone-label" style="margin-top:2px">— enemy board —</div>
+  <div class="board-row">
+    <!-- enemy unit 1 -->
+    <div class="card unit foe board wounded">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost foe">2</div><div class="c-type-dot foe-unit"></div></div>
+        <div class="c-name foe">Iron Wolf</div>
+        <div class="c-stats"><span class="s-atk" style="color:#cf8a4a">⚔ 4</span><span class="s-hp" style="color:#cf4a4a">♥ 1</span></div>
+      </div>
+    </div>
+    <!-- enemy unit 2 -->
+    <div class="card unit foe board">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost foe">3</div><div class="c-type-dot foe-unit"></div></div>
+        <div class="c-name foe">Stoneguard</div>
+        <div class="c-stats"><span class="s-atk" style="color:#cf8a4a">⚔ 1</span><span class="s-hp" style="color:#cf4a4a">♥ 5</span></div>
+      </div>
+    </div>
+    <!-- enemy support -->
+    <div class="card support foe board exhausted">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost" style="background:#150d08;border:1px solid #6a4a1a;color:#cf9a4a">2</div><div class="c-type-dot foe-support"></div></div>
+        <div class="c-name foe" style="color:#d4aa80">War Altar</div>
+        <div class="c-stats"><span class="s-eff" style="color:#7a5a2a">+1 ATK/turn</span></div>
+      </div>
+    </div>
+    <!-- empty -->
+    <div class="empty-slot" style="height:72px"><span>empty<br>slot</span></div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- LOG -->
+  <div class="log">
+    <div class="ll sys">· turn 6 — your move</div>
+    <div class="ll e">☠ Voss plays Stoneguard [taunt]</div>
+    <div class="ll e">☠ Wolf attacks Blade Mage → 3 dmg</div>
+    <div class="ll sp">✦ War Altar: Iron Wolf gains +1 ATK</div>
+    <div class="ll p">▸ You drew Firebolt</div>
+    <div class="ll sys">· Stoneguard has Taunt — attack it first</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- PLAYER BOARD -->
+  <div class="zone-label">— your board —</div>
+  <div class="board-row">
+    <!-- unit 1 -->
+    <div class="card unit board">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost unit">3</div><div class="c-type-dot unit"></div></div>
+        <div class="c-name">Knight Errant</div>
+        <div class="c-stats"><span class="s-atk">⚔ 4</span><span class="s-hp">♥ 3</span></div>
+      </div>
+    </div>
+    <!-- unit 2 wounded -->
+    <div class="card unit board">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost unit">2</div><div class="c-type-dot unit"></div></div>
+        <div class="c-name">Blade Mage</div>
+        <div class="c-stats"><span class="s-atk">⚔ 2</span><span class="s-hp" style="color:#cf4a4a">♥ 1</span></div>
+      </div>
+    </div>
+    <!-- support buffed -->
+    <div class="card support board buffed">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost support">1</div><div class="c-type-dot support"></div></div>
+        <div class="c-name" style="color:#80d080">Mana Shrine</div>
+        <div class="c-stats"><span class="s-eff">+1 mana/turn</span></div>
+      </div>
+    </div>
+    <!-- empty -->
+    <div class="empty-slot" style="height:72px"><span>play a<br>card</span></div>
+  </div>
+
+  <!-- PLAYER HAND -->
+  <div class="zone-label" style="margin-top:2px">— your hand —</div>
+  <div class="board-row" style="align-items:flex-end">
+    <!-- unit selected -->
+    <div class="card unit hand selected" onclick="this.classList.toggle('selected')">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost unit">2</div><div class="c-type-dot unit"></div></div>
+        <div class="c-name">Shadow Warg</div>
+        <div class="c-stats"><span class="s-atk">⚔ 3</span><span class="s-hp">♥ 2</span></div>
+      </div>
+    </div>
+    <!-- unit -->
+    <div class="card unit hand" onclick="this.classList.toggle('selected')">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost unit">3</div><div class="c-type-dot unit"></div></div>
+        <div class="c-name">Dusk Ranger</div>
+        <div class="c-stats"><span class="s-atk">⚔ 2</span><span class="s-hp">♥ 4</span></div>
+      </div>
+    </div>
+    <!-- support -->
+    <div class="card support hand" onclick="this.classList.toggle('selected')">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost support">1</div><div class="c-type-dot support"></div></div>
+        <div class="c-name" style="color:#80d080">Blood Totem</div>
+        <div class="c-stats"><span class="s-eff">heal 1 HP/turn</span></div>
+      </div>
+    </div>
+    <!-- spell consumable -->
+    <div class="card spell hand" onclick="this.classList.toggle('selected')">
+      <div class="card-inner">
+        <div class="c-top"><div class="c-cost spell">1</div><div class="c-type-dot spell"></div></div>
+        <div class="c-name" style="color:#cf9adf">Firebolt</div>
+        <div class="c-stats"><span class="s-eff">2 dmg · any</span><span class="s-consumable">CONSUMES</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYER HERO -->
+  <div class="hero-bar player" style="margin-top:6px">
+    <div>
+      <div class="hero-name player">⚜ You — Archivist</div>
+      <div class="hero-class player">Knowledge Seeker</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="hp-row">
+        <div class="hp-track">
+          <div class="hp-pip on player"></div><div class="hp-pip on player"></div><div class="hp-pip on player"></div>
+          <div class="hp-pip on player"></div><div class="hp-pip on player"></div><div class="hp-pip on player"></div>
+          <div class="hp-pip on player"></div><div class="hp-pip on player"></div><div class="hp-pip on player"></div>
+          <div class="hp-pip off"></div><div class="hp-pip off"></div><div class="hp-pip off"></div>
+          <div class="hp-pip off"></div><div class="hp-pip off"></div><div class="hp-pip off"></div>
+        </div>
+        <div class="hp-num player">14/25</div>
+      </div>
+      <div class="mana-row">
+        <div class="mpip on"></div><div class="mpip on"></div><div class="mpip on"></div><div class="mpip off"></div><div class="mpip off"></div>
+      </div>
+      <div class="deck-count">deck 11</div>
+    </div>
+  </div>
+
+  <!-- CMD -->
+  <div class="cmd">
+    <span class="cmd-p">▸</span>
+    <input class="cmd-i" placeholder="play 1  ·  attack wolf  ·  end" value="play 1 board">
+    <span class="cmd-h">TAB autocomplete</span>
+  </div>
+  <div class="shortcuts">
+    <div class="sc"><b>p 1</b> play card 1</div>
+    <div class="sc"><b>atk wolf</b> attack target</div>
+    <div class="sc"><b>end</b> end turn</div>
+    <div class="sc"><b>h</b> help</div>
+    <div class="sc"><b>q</b> quit</div>
+  </div>
+
+</div>

@@ -1,0 +1,5 @@
+PyYAML>=6.0
+rich>=13.9.0
+textual>=0.86.1
+langgraph>=0.2.40
+langchain-groq>=0.2.0

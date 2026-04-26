@@ -1,0 +1,233 @@
+heroes:
+  player:
+    name: Seraphine Vale
+    class: Mage
+    hp: 25
+  enemy:
+    name: Lord Voss
+    class: Warlord
+    hp: 25
+
+cards:
+  iron_wolf:
+    name: Iron Wolf
+    kind: unit
+    cost: 1
+    attack: 3
+    health: 2
+    text: Fast pressure with no tricks.
+  stoneguard:
+    name: Stoneguard
+    kind: unit
+    cost: 2
+    attack: 1
+    health: 5
+    text: Taunt. Must be attacked first.
+    tags: [taunt]
+  blade_mage:
+    name: Blade Mage
+    kind: unit
+    cost: 2
+    attack: 2
+    health: 2
+    text: Spellpower +1 while alive.
+    tags: [spellpower]
+  knight_errant:
+    name: Knight Errant
+    kind: unit
+    cost: 3
+    attack: 4
+    health: 3
+    text: Clean mid-game bruiser.
+  shadow_warg:
+    name: Shadow Warg
+    kind: unit
+    cost: 2
+    attack: 3
+    health: 2
+    text: Efficient pressure unit.
+  dusk_ranger:
+    name: Dusk Ranger
+    kind: unit
+    cost: 3
+    attack: 2
+    health: 4
+    text: Sturdy ranged hunter.
+  firebolt:
+    name: Firebolt
+    kind: spell
+    cost: 1
+    text: Deal 2 damage to any target.
+    effects:
+      - type: damage
+        amount: 2
+        target: any
+  overcharge:
+    name: Overcharge
+    kind: spell
+    cost: 2
+    text: Draw 2 cards.
+    effects:
+      - type: draw
+        amount: 2
+  battle_cry:
+    name: Battle Cry
+    kind: spell
+    cost: 1
+    text: Give an allied unit +2 attack this turn.
+    effects:
+      - type: buff_attack
+        amount: 2
+        target: ally_unit
+        duration: turn
+  grave_chill:
+    name: Grave Chill
+    kind: spell
+    cost: 1
+    text: Deal 1 damage to a unit. Draw 1 card.
+    effects:
+      - type: damage
+        amount: 1
+        target: any_unit
+      - type: draw
+        amount: 1
+  arcane_burst:
+    name: Arcane Burst
+    kind: spell
+    cost: 2
+    text: Deal 3 damage to an enemy unit.
+    effects:
+      - type: damage
+        amount: 3
+        target: enemy_unit
+  soul_mend:
+    name: Soul Mend
+    kind: spell
+    cost: 1
+    text: Restore 3 health to a friendly target.
+    effects:
+      - type: heal
+        amount: 3
+        target: ally_any
+  sanctuary_pulse:
+    name: Sanctuary Pulse
+    kind: spell
+    cost: 1
+    text: Restore 4 health to your origin.
+    effects:
+      - type: heal
+        amount: 4
+        target: ally_origin
+  hex_volley:
+    name: Hex Volley
+    kind: spell
+    cost: 3
+    text: Deal 2 damage to all enemy units.
+    effects:
+      - type: damage_all_enemy_units
+        amount: 2
+        target: enemy_board
+  dark_bargain:
+    name: Dark Bargain
+    kind: spell
+    cost: 2
+    text: Draw 3 cards. Take 2 damage.
+    effects:
+      - type: draw
+        amount: 3
+      - type: self_damage
+        amount: 2
+  mana_shrine:
+    name: Mana Shrine
+    kind: support
+    cost: 1
+    text: Gain 1 extra mana at the start of your turns.
+    effects:
+      - type: turn_start_bonus_mana
+        amount: 1
+  blood_totem:
+    name: Blood Totem
+    kind: support
+    cost: 1
+    text: Heal your hero for 1 at end of turn.
+    effects:
+      - type: end_turn_heal_hero
+        amount: 1
+  war_altar:
+    name: War Altar
+    kind: support
+    cost: 2
+    text: At turn start, strongest ally gains +1 attack this turn.
+    effects:
+      - type: turn_start_buff_strongest
+        amount: 1
+  mirror_shield:
+    name: Mirror Shield
+    kind: support
+    cost: 1
+    secret: true
+    text: Reflect the first spell cast on your hero.
+    effects:
+      - type: secret_reflect_spell_on_hero
+  ember_mine:
+    name: Ember Mine
+    kind: support
+    cost: 1
+    secret: true
+    text: Deal 2 damage to the first unit that attacks your hero.
+    effects:
+      - type: secret_burn_attacker
+        amount: 2
+  grave_snare:
+    name: Grave Snare
+    kind: support
+    cost: 2
+    secret: true
+    text: Destroy an attacker with 2 or less attack.
+    effects:
+      - type: secret_snare_small_attacker
+        threshold: 2
+
+decks:
+  player:
+    - iron_wolf
+    - iron_wolf
+    - stoneguard
+    - blade_mage
+    - knight_errant
+    - shadow_warg
+    - dusk_ranger
+    - dusk_ranger
+    - firebolt
+    - sanctuary_pulse
+    - overcharge
+    - battle_cry
+    - sanctuary_pulse
+    - arcane_burst
+    - soul_mend
+    - hex_volley
+    - mana_shrine
+    - blood_totem
+    - mirror_shield
+    - ember_mine
+  enemy:
+    - iron_wolf
+    - stoneguard
+    - stoneguard
+    - blade_mage
+    - knight_errant
+    - shadow_warg
+    - shadow_warg
+    - dusk_ranger
+    - sanctuary_pulse
+    - firebolt
+    - overcharge
+    - grave_chill
+    - arcane_burst
+    - dark_bargain
+    - hex_volley
+    - mana_shrine
+    - war_altar
+    - mirror_shield
+    - ember_mine
+    - grave_snare
